@@ -1,0 +1,73 @@
+[GRAMMAR]
+ELEMENTS:
+- TAG: SECTION
+  PROPERTIES:
+    IS_COMPOSITE: True
+  FIELDS:
+  - TITLE: TITLE
+    TYPE: String
+    REQUIRED: True
+- TAG: TEXT
+  FIELDS:
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: True
+- TAG: NECESSIDADE
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: TITLE
+    HUMAN_TITLE: Necessidade
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STAKEHOLDER
+    HUMAN_TITLE: Stakeholder
+    TYPE: String
+    REQUIRED: True
+  - TITLE: ORIGEM
+    HUMAN_TITLE: Origem (entrevista)
+    TYPE: String
+    REQUIRED: True
+- TAG: REQUISITO
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: TIPO
+    HUMAN_TITLE: Tipo
+    TYPE: SingleChoice(Funcional, Nao funcional, Regra de negocio)
+    REQUIRED: True
+  - TITLE: CATEGORIA
+    HUMAN_TITLE: Categoria
+    TYPE: String
+    REQUIRED: False
+  - TITLE: TITLE
+    HUMAN_TITLE: Titulo
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    HUMAN_TITLE: Descricao
+    TYPE: String
+    REQUIRED: True
+  - TITLE: FONTE
+    HUMAN_TITLE: Fonte (entrevista)
+    TYPE: String
+    REQUIRED: False
+  - TITLE: PRIORIDADE
+    HUMAN_TITLE: Prioridade (MoSCoW)
+    TYPE: SingleChoice(Must, Should, Could, Wont)
+    REQUIRED: True
+  - TITLE: STATUS
+    HUMAN_TITLE: Status
+    TYPE: SingleChoice(Proposto, Aprovado, Alterado, Removido)
+    REQUIRED: True
+  - TITLE: VERSAO
+    HUMAN_TITLE: Versao
+    TYPE: String
+    REQUIRED: True
+  RELATIONS:
+  - TYPE: Parent
+  - TYPE: Parent
+    ROLE: Depende
+    REVERSE_ROLE: Necessario para

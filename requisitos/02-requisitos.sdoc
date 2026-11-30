@@ -1,0 +1,432 @@
+[DOCUMENT]
+TITLE: Especificação de Requisitos
+VERSION: 1.0
+
+[GRAMMAR]
+IMPORT_FROM_FILE: gramatica.sgra
+
+[TEXT]
+STATEMENT: >>>
+Linha de base 1.0 dos requisitos (Capítulo 3 do relatório). Relações sem papel apontam para a necessidade de origem (NC); relações com papel "Depende" registram dependências entre requisitos.
+<<<
+
+[[SECTION]]
+TITLE: Requisitos funcionais
+
+[REQUISITO]
+UID: F-01
+TIPO: Funcional
+TITLE: Cadastro e autenticação do paciente
+STATEMENT: >>>
+O sistema deve permitir que o paciente se cadastre (nome, CPF, telefone, e-mail) e se autentique com e-mail e senha.
+<<<
+PRIORIDADE: Must
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-01
+
+[REQUISITO]
+UID: F-02
+TIPO: Funcional
+TITLE: Consulta de horários disponíveis
+STATEMENT: >>>
+O sistema deve exibir os horários disponíveis, filtrando por especialidade, profissional e data.
+<<<
+PRIORIDADE: Must
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-02
+- TYPE: Parent
+  VALUE: F-06
+  ROLE: Depende
+
+[REQUISITO]
+UID: F-03
+TIPO: Funcional
+TITLE: Agendamento pelo paciente
+STATEMENT: >>>
+O sistema deve permitir que o paciente autenticado agende um atendimento em horário disponível.
+<<<
+PRIORIDADE: Must
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-01
+- TYPE: Parent
+  VALUE: NC-02
+- TYPE: Parent
+  VALUE: F-01
+  ROLE: Depende
+- TYPE: Parent
+  VALUE: F-02
+  ROLE: Depende
+- TYPE: Parent
+  VALUE: RN-01
+  ROLE: Depende
+
+[REQUISITO]
+UID: F-04
+TIPO: Funcional
+TITLE: Cancelamento e remarcação pelo paciente
+STATEMENT: >>>
+O sistema deve permitir que o paciente cancele ou remarque seu agendamento.
+<<<
+PRIORIDADE: Must
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-03
+- TYPE: Parent
+  VALUE: F-03
+  ROLE: Depende
+- TYPE: Parent
+  VALUE: RN-02
+  ROLE: Depende
+
+[REQUISITO]
+UID: F-05
+TIPO: Funcional
+TITLE: Agendamento pela atendente
+STATEMENT: >>>
+O sistema deve permitir que a atendente agende, remarque e cancele atendimentos em nome de um paciente, inclusive realizando seu cadastro.
+<<<
+PRIORIDADE: Must
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-06
+- TYPE: Parent
+  VALUE: F-02
+  ROLE: Depende
+- TYPE: Parent
+  VALUE: RN-02
+  ROLE: Depende
+
+[REQUISITO]
+UID: F-06
+TIPO: Funcional
+TITLE: Grade de horários e bloqueios
+STATEMENT: >>>
+O sistema deve permitir cadastrar a grade de horários de trabalho de cada profissional e registrar bloqueios de agenda.
+<<<
+PRIORIDADE: Must
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-08
+- TYPE: Parent
+  VALUE: F-09
+  ROLE: Depende
+- TYPE: Parent
+  VALUE: RN-04
+  ROLE: Depende
+
+[REQUISITO]
+UID: F-07
+TIPO: Funcional
+TITLE: Agenda diária consolidada
+STATEMENT: >>>
+O sistema deve exibir à atendente a agenda do dia de todos os profissionais em uma única tela.
+<<<
+PRIORIDADE: Should
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-07
+- TYPE: Parent
+  VALUE: F-06
+  ROLE: Depende
+
+[REQUISITO]
+UID: F-08
+TIPO: Funcional
+TITLE: Lembrete automático
+STATEMENT: >>>
+O sistema deve enviar lembrete automático ao paciente por e-mail e/ou WhatsApp 24 horas antes do atendimento.
+<<<
+PRIORIDADE: Should
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-04
+- TYPE: Parent
+  VALUE: NC-09
+- TYPE: Parent
+  VALUE: F-03
+  ROLE: Depende
+
+[REQUISITO]
+UID: F-09
+TIPO: Funcional
+TITLE: Gestão de usuários e perfis
+STATEMENT: >>>
+O sistema deve permitir que o administrador cadastre usuários e atribua perfis de acesso (paciente, atendente, profissional, administrador).
+<<<
+PRIORIDADE: Must
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-11
+
+[REQUISITO]
+UID: F-10
+TIPO: Funcional
+TITLE: Registro de comparecimento e falta
+STATEMENT: >>>
+O sistema deve permitir que a atendente registre o comparecimento ou falta do paciente em cada atendimento.
+<<<
+PRIORIDADE: Should
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-09
+- TYPE: Parent
+  VALUE: NC-10
+- TYPE: Parent
+  VALUE: F-03
+  ROLE: Depende
+- TYPE: Parent
+  VALUE: F-05
+  ROLE: Depende
+
+[REQUISITO]
+UID: F-11
+TIPO: Funcional
+TITLE: Relatórios gerenciais
+STATEMENT: >>>
+O sistema deve gerar relatórios de ocupação, falta e cancelamento por profissional e por período.
+<<<
+PRIORIDADE: Could
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-10
+- TYPE: Parent
+  VALUE: F-10
+  ROLE: Depende
+
+[REQUISITO]
+UID: F-12
+TIPO: Funcional
+TITLE: Vagas de encaixe
+STATEMENT: >>>
+O sistema deve permitir que a atendente utilize vagas de encaixe previamente configuradas pelo administrador.
+<<<
+PRIORIDADE: Could
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-05
+- TYPE: Parent
+  VALUE: NC-06
+- TYPE: Parent
+  VALUE: F-06
+  ROLE: Depende
+- TYPE: Parent
+  VALUE: RN-05
+  ROLE: Depende
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Requisitos não funcionais
+
+[REQUISITO]
+UID: NF-01
+TIPO: Nao funcional
+CATEGORIA: Desempenho
+TITLE: Tempo de resposta
+STATEMENT: >>>
+95% das consultas de horários e confirmações de agendamento devem ser respondidas em até 2 segundos, com até 50 usuários simultâneos.
+<<<
+FONTE: E-01/F1
+PRIORIDADE: Should
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-12
+
+[REQUISITO]
+UID: NF-02
+TIPO: Nao funcional
+CATEGORIA: Usabilidade
+TITLE: Facilidade de agendamento
+STATEMENT: >>>
+Um paciente sem treinamento deve concluir um agendamento em até 3 minutos após o login; em teste com 5 usuários, ao menos 4 devem concluir sem ajuda.
+<<<
+FONTE: E-01/F1
+PRIORIDADE: Should
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-01
+- TYPE: Parent
+  VALUE: NC-12
+
+[REQUISITO]
+UID: NF-03
+TIPO: Nao funcional
+CATEGORIA: Disponibilidade
+TITLE: Disponibilidade mensal
+STATEMENT: >>>
+O sistema deve ter disponibilidade mínima de 99,5% ao mês no horário de funcionamento da clínica (segunda a sábado, das 7h às 20h).
+<<<
+FONTE: E-02/F1, E-03/D4
+PRIORIDADE: Must
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-12
+
+[REQUISITO]
+UID: NF-04
+TIPO: Nao funcional
+CATEGORIA: Segurança
+TITLE: Segurança e controle de acesso
+STATEMENT: >>>
+Senhas devem ser armazenadas com hash (bcrypt), toda comunicação deve usar HTTPS (TLS 1.2 ou superior) e cada perfil deve acessar apenas as funções e dados autorizados; 100% dos acessos a dados de pacientes devem ser registrados em log.
+<<<
+FONTE: E-03/D4
+PRIORIDADE: Must
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-11
+
+[REQUISITO]
+UID: NF-05
+TIPO: Nao funcional
+CATEGORIA: Confiabilidade
+TITLE: Backup e restauração
+STATEMENT: >>>
+Deve ser realizado backup automático diário do banco de dados, com retenção de 30 dias e restauração possível em até 4 horas.
+<<<
+FONTE: E-03/D4
+PRIORIDADE: Must
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-11
+- TYPE: Parent
+  VALUE: NC-12
+
+[REQUISITO]
+UID: NF-06
+TIPO: Nao funcional
+CATEGORIA: Portabilidade
+TITLE: Navegadores e responsividade
+STATEMENT: >>>
+O sistema deve funcionar nas duas versões mais recentes dos navegadores Chrome, Firefox, Edge e Safari e em telas a partir de 360 pixels de largura.
+<<<
+FONTE: E-01/B1
+PRIORIDADE: Should
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-01
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Regras de negócio
+
+[REQUISITO]
+UID: RN-01
+TIPO: Regra de negocio
+TITLE: Proibição de sobreposição
+STATEMENT: >>>
+Um profissional não pode ter dois agendamentos no mesmo horário.
+<<<
+FONTE: E-02/C2, E-03/D3
+PRIORIDADE: Must
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-05
+
+[REQUISITO]
+UID: RN-02
+TIPO: Regra de negocio
+TITLE: Prazo de cancelamento
+STATEMENT: >>>
+O paciente pode cancelar ou remarcar pelo sistema até 24 horas antes do atendimento. Com menos de 24 horas, o cancelamento só pode ser feito pela recepção e é registrado como cancelamento tardio.
+<<<
+FONTE: E-01/B5, E-03/D2
+PRIORIDADE: Must
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-03
+- TYPE: Parent
+  VALUE: NC-09
+
+[REQUISITO]
+UID: RN-03
+TIPO: Regra de negocio
+TITLE: Suspensão por faltas
+STATEMENT: >>>
+O paciente que acumular 3 faltas em um período de 90 dias terá o agendamento online suspenso por 30 dias, podendo agendar somente pela recepção.
+<<<
+FONTE: E-03/D2
+PRIORIDADE: Should
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-09
+
+[REQUISITO]
+UID: RN-04
+TIPO: Regra de negocio
+TITLE: Permissão de bloqueio
+STATEMENT: >>>
+Somente o administrador e o próprio profissional podem criar ou remover bloqueios na agenda do profissional.
+<<<
+FONTE: E-03/D3
+PRIORIDADE: Must
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-08
+
+[REQUISITO]
+UID: RN-05
+TIPO: Regra de negocio
+TITLE: Limite de encaixes
+STATEMENT: >>>
+Cada profissional pode ter, no máximo, 1 vaga de encaixe por turno, definida pelo administrador; vagas de encaixe só podem ser utilizadas pelo atendente ou pelo administrador.
+<<<
+FONTE: E-02/C4, E-03/D3
+PRIORIDADE: Could
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-05
+- TYPE: Parent
+  VALUE: NC-06
+
+[[/SECTION]]
