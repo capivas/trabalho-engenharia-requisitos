@@ -1,0 +1,5 @@
+<div class="document">
+<p>CA-01.1: Dado que o administrador está autenticado, quando cadastra um usuário com o perfil &quot;atendente&quot;, então o usuário é criado e consegue entrar no sistema com esse perfil.</p>
+<p>CA-01.2: Dado um usuário com perfil &quot;paciente&quot;, quando tenta acessar a tela de gestão de usuários, então o acesso é negado.</p>
+<p>CA-01.3: Dado qualquer usuário cadastrado, quando sua senha é consultada diretamente no banco de dados, então ela está armazenada como hash, e não em texto puro.</p>
+</div>

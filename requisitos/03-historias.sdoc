@@ -1,0 +1,315 @@
+[DOCUMENT]
+TITLE: Backlog - Histórias de Usuário
+VERSION: 1.0
+
+[GRAMMAR]
+IMPORT_FROM_FILE: gramatica.sgra
+
+[TEXT]
+STATEMENT: >>>
+Backlog priorizado (Capítulo 4 do relatório). Cada história está ligada, por relação Parent, aos requisitos que implementa.
+<<<
+
+[[SECTION]]
+TITLE: Entrega R1 - Produto mínimo viável
+
+[HISTORIA]
+UID: US-01
+TITLE: Gestão de usuários e perfis
+STATEMENT: >>>
+Como administrador, quero cadastrar usuários e atribuir perfis de acesso, para que cada pessoa acesse apenas as funções do seu papel.
+<<<
+CRITERIOS: >>>
+CA-01.1: Dado que o administrador está autenticado, quando cadastra um usuário com o perfil "atendente", então o usuário é criado e consegue entrar no sistema com esse perfil.
+
+CA-01.2: Dado um usuário com perfil "paciente", quando tenta acessar a tela de gestão de usuários, então o acesso é negado.
+
+CA-01.3: Dado qualquer usuário cadastrado, quando sua senha é consultada diretamente no banco de dados, então ela está armazenada como hash, e não em texto puro.
+<<<
+ORDEM: 1
+PRIORIDADE: Must
+PONTOS: 3
+ENTREGA: R1
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: F-09
+- TYPE: Parent
+  VALUE: NF-04
+
+[HISTORIA]
+UID: US-02
+TITLE: Cadastro e autenticação do paciente
+STATEMENT: >>>
+Como paciente, quero me cadastrar e entrar no sistema com e-mail e senha, para agendar sem depender da recepção.
+<<<
+CRITERIOS: >>>
+CA-02.1: Dado um visitante na tela de cadastro, quando informa nome, CPF, telefone, e-mail e senha válidos, então a conta é criada e ele é direcionado à área do paciente.
+
+CA-02.2: Dado um CPF já cadastrado, quando um novo cadastro é tentado com esse CPF, então o sistema recusa e informa que o CPF já está em uso.
+
+CA-02.3: Dado um paciente cadastrado, quando informa a senha incorreta, então o acesso é negado e é exibida uma mensagem de erro.
+<<<
+ORDEM: 2
+PRIORIDADE: Must
+PONTOS: 3
+ENTREGA: R1
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: F-01
+- TYPE: Parent
+  VALUE: NF-04
+
+[HISTORIA]
+UID: US-03
+TITLE: Grade de horários e bloqueios
+STATEMENT: >>>
+Como profissional de saúde, quero cadastrar minha grade de horários e bloquear períodos, para que só sejam oferecidos horários em que posso atender.
+<<<
+CRITERIOS: >>>
+CA-03.1: Dado um profissional autenticado, quando cadastra a grade de segunda-feira das 8h às 12h com atendimentos de 50 minutos, então os horários correspondentes passam a aparecer como disponíveis.
+
+CA-03.2: Dado um profissional com horários disponíveis, quando bloqueia o período de 10/01 a 20/01, então nenhum horário desse período é exibido para agendamento.
+
+CA-03.3: Dado um usuário com perfil "atendente", quando tenta criar um bloqueio na agenda de um profissional, então a ação é negada (RN-04).
+<<<
+ORDEM: 3
+PRIORIDADE: Must
+PONTOS: 5
+ENTREGA: R1
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: F-06
+- TYPE: Parent
+  VALUE: RN-04
+
+[HISTORIA]
+UID: US-04
+TITLE: Consulta de horários disponíveis
+STATEMENT: >>>
+Como paciente, quero ver os horários disponíveis por especialidade, profissional e data, para escolher o que melhor me atende.
+<<<
+CRITERIOS: >>>
+CA-04.1: Dado um paciente autenticado, quando filtra por "Fisioterapia" e por uma data, então são exibidos apenas os horários livres de fisioterapeutas nessa data.
+
+CA-04.2: Dado um horário já agendado, quando o paciente consulta a agenda daquele profissional, então esse horário não é exibido como disponível.
+
+CA-04.3: Dado um teste de carga com 50 usuários simultâneos, quando são feitas consultas de horários, então 95% das respostas ocorrem em até 2 segundos (NF-01).
+<<<
+ORDEM: 4
+PRIORIDADE: Must
+PONTOS: 3
+ENTREGA: R1
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: F-02
+- TYPE: Parent
+  VALUE: NF-01
+
+[HISTORIA]
+UID: US-05
+TITLE: Agendamento pelo paciente
+STATEMENT: >>>
+Como paciente, quero agendar um atendimento em um horário disponível, para garantir minha consulta a qualquer hora do dia.
+<<<
+CRITERIOS: >>>
+CA-05.1: Dado um paciente autenticado e um horário disponível, quando confirma o agendamento, então o atendimento é registrado e o horário deixa de aparecer como disponível.
+
+CA-05.2: Dados dois pacientes que tentam agendar o mesmo horário ao mesmo tempo, quando ambos confirmam, então apenas um agendamento é registrado e o outro paciente recebe a mensagem de horário indisponível (RN-01).
+
+CA-05.3: Dado um paciente com agendamento online suspenso, quando tenta agendar pelo sistema, então a ação é bloqueada e é exibida a orientação para agendar pela recepção (RN-03).
+
+CA-05.4: Dado um teste com 5 pacientes sem treinamento, quando cada um tenta realizar um agendamento, então ao menos 4 concluem em até 3 minutos sem ajuda (NF-02).
+<<<
+ORDEM: 5
+PRIORIDADE: Must
+PONTOS: 5
+ENTREGA: R1
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: F-03
+- TYPE: Parent
+  VALUE: RN-01
+- TYPE: Parent
+  VALUE: RN-03
+- TYPE: Parent
+  VALUE: NF-02
+
+[HISTORIA]
+UID: US-06
+TITLE: Cancelamento e remarcação pelo paciente
+STATEMENT: >>>
+Como paciente, quero cancelar ou remarcar meu agendamento pelo sistema, para não precisar ligar para a clínica.
+<<<
+CRITERIOS: >>>
+CA-06.1: Dado um agendamento que ocorrerá em mais de 24 horas, quando o paciente o cancela, então o agendamento é cancelado e o horário volta a ficar disponível.
+
+CA-06.2: Dado um agendamento que ocorrerá em menos de 24 horas, quando o paciente tenta cancelá-lo pelo sistema, então a ação é bloqueada e é exibida a orientação para contatar a recepção (RN-02).
+
+CA-06.3: Dado um agendamento que ocorrerá em mais de 24 horas, quando o paciente escolhe um novo horário disponível, então o agendamento é transferido e o horário anterior é liberado.
+<<<
+ORDEM: 6
+PRIORIDADE: Must
+PONTOS: 3
+ENTREGA: R1
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: F-04
+- TYPE: Parent
+  VALUE: RN-02
+
+[HISTORIA]
+UID: US-07
+TITLE: Agendamento pela atendente
+STATEMENT: >>>
+Como atendente, quero agendar, remarcar e cancelar atendimentos em nome do paciente, para atender quem liga ou vai à recepção.
+<<<
+CRITERIOS: >>>
+CA-07.1: Dado um paciente sem cadastro que liga para a clínica, quando a atendente o cadastra e agenda um horário disponível, então o agendamento fica registrado em nome desse paciente.
+
+CA-07.2: Dado um horário já ocupado, quando a atendente tenta agendar outro paciente nele, então o sistema recusa o agendamento (RN-01).
+
+CA-07.3: Dado um agendamento que ocorrerá em menos de 24 horas, quando a atendente o cancela a pedido do paciente, então o cancelamento é registrado como "cancelamento tardio" (RN-02).
+<<<
+ORDEM: 7
+PRIORIDADE: Must
+PONTOS: 5
+ENTREGA: R1
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: F-05
+- TYPE: Parent
+  VALUE: RN-01
+- TYPE: Parent
+  VALUE: RN-02
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Entrega R2 - Gestão e redução de faltas
+
+[HISTORIA]
+UID: US-08
+TITLE: Lembrete automático
+STATEMENT: >>>
+Como paciente, quero receber um lembrete antes do atendimento, para não esquecer a consulta.
+<<<
+CRITERIOS: >>>
+CA-08.1: Dado um agendamento confirmado, quando faltarem 24 horas para o atendimento, então o paciente recebe um lembrete pelo canal cadastrado (e-mail ou WhatsApp) com data, horário e profissional.
+
+CA-08.2: Dado um agendamento cancelado, quando chegar o momento do envio, então nenhum lembrete é enviado.
+<<<
+ORDEM: 8
+PRIORIDADE: Should
+PONTOS: 5
+ENTREGA: R2
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: F-08
+
+[HISTORIA]
+UID: US-09
+TITLE: Registro de comparecimento e falta
+STATEMENT: >>>
+Como atendente, quero registrar o comparecimento ou a falta do paciente, para manter o histórico de presença.
+<<<
+CRITERIOS: >>>
+CA-09.1: Dado um atendimento do dia, quando a atendente registra "falta", então a falta fica registrada no histórico do paciente.
+
+CA-09.2: Dado um paciente com 2 faltas nos últimos 90 dias, quando a atendente registra a terceira falta, então o agendamento online do paciente fica suspenso por 30 dias (RN-03).
+<<<
+ORDEM: 9
+PRIORIDADE: Should
+PONTOS: 2
+ENTREGA: R2
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: F-10
+- TYPE: Parent
+  VALUE: RN-03
+
+[HISTORIA]
+UID: US-10
+TITLE: Agenda diária consolidada
+STATEMENT: >>>
+Como atendente, quero ver a agenda do dia de todos os profissionais em uma única tela, para organizar o atendimento da recepção.
+<<<
+CRITERIOS: >>>
+CA-10.1: Dada a data de hoje, quando a atendente abre a agenda do dia, então são exibidos, em uma única tela, todos os profissionais com seus horários ocupados, livres e bloqueados.
+
+CA-10.2: Dada a agenda do dia aberta, quando um paciente agenda um horário pelo sistema, então a agenda exibe o novo agendamento ao ser atualizada.
+<<<
+ORDEM: 10
+PRIORIDADE: Should
+PONTOS: 3
+ENTREGA: R2
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: F-07
+
+[HISTORIA]
+UID: US-11
+TITLE: Relatórios gerenciais
+STATEMENT: >>>
+Como administrador, quero gerar relatórios de ocupação, faltas e cancelamentos, para tomar decisões com base em dados.
+<<<
+CRITERIOS: >>>
+CA-11.1: Dado um período selecionado, quando o administrador gera o relatório, então são exibidos, por profissional, o total de agendamentos, a taxa de ocupação, a taxa de faltas e o número de cancelamentos.
+
+CA-11.2: Dado um usuário com perfil "atendente", quando tenta acessar os relatórios, então o acesso é negado.
+<<<
+ORDEM: 11
+PRIORIDADE: Could
+PONTOS: 5
+ENTREGA: R2
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: F-11
+
+[HISTORIA]
+UID: US-12
+TITLE: Vagas de encaixe
+STATEMENT: >>>
+Como atendente, quero usar vagas de encaixe definidas pelo administrador, para atender casos urgentes sem sobrepor horários.
+<<<
+CRITERIOS: >>>
+CA-12.1: Dado um profissional com 1 vaga de encaixe configurada no turno da manhã, quando a atendente agenda um paciente nessa vaga, então o encaixe é registrado sem sobrepor nenhum horário da grade regular.
+
+CA-12.2: Dada a vaga de encaixe do turno já utilizada, quando a atendente tenta realizar um segundo encaixe no mesmo turno, então a ação é recusada (RN-05).
+
+CA-12.3: Dado um paciente consultando horários pelo sistema, quando visualiza a agenda, então as vagas de encaixe não são exibidas a ele.
+<<<
+ORDEM: 12
+PRIORIDADE: Could
+PONTOS: 3
+ENTREGA: R2
+STATUS: Aprovado
+VERSAO: 1.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: F-12
+- TYPE: Parent
+  VALUE: RN-05
+
+[[/SECTION]]

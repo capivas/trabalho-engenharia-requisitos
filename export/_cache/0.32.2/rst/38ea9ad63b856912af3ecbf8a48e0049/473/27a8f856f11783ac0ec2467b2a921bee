@@ -1,0 +1,5 @@
+<div class="document">
+<p>CA-04.1: Dado um paciente autenticado, quando filtra por &quot;Fisioterapia&quot; e por uma data, então são exibidos apenas os horários livres de fisioterapeutas nessa data.</p>
+<p>CA-04.2: Dado um horário já agendado, quando o paciente consulta a agenda daquele profissional, então esse horário não é exibido como disponível.</p>
+<p>CA-04.3: Dado um teste de carga com 50 usuários simultâneos, quando são feitas consultas de horários, então 95% das respostas ocorrem em até 2 segundos (NF-01).</p>
+</div>

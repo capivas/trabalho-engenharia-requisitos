@@ -1,0 +1,6 @@
+<div class="document">
+<p>CA-05.1: Dado um paciente autenticado e um horário disponível, quando confirma o agendamento, então o atendimento é registrado e o horário deixa de aparecer como disponível.</p>
+<p>CA-05.2: Dados dois pacientes que tentam agendar o mesmo horário ao mesmo tempo, quando ambos confirmam, então apenas um agendamento é registrado e o outro paciente recebe a mensagem de horário indisponível (RN-01).</p>
+<p>CA-05.3: Dado um paciente com agendamento online suspenso, quando tenta agendar pelo sistema, então a ação é bloqueada e é exibida a orientação para agendar pela recepção (RN-03).</p>
+<p>CA-05.4: Dado um teste com 5 pacientes sem treinamento, quando cada um tenta realizar um agendamento, então ao menos 4 concluem em até 3 minutos sem ajuda (NF-02).</p>
+</div>

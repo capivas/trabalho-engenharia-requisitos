@@ -90,4 +90,38 @@ window.StrictDoc.project.map = {
   {"UID":"RN-04","_LINK":"RN-04" },
 
   {"UID":"RN-05","_LINK":"RN-05" }, ],
+ "Trabalho de Complementação de Engenharia de Requisitos/requisitos/03-historias.sdoc.html": [
+
+
+  {"_LINK":"None-Backlog-Histórias-de-Usuário" },
+
+  {"_LINK":"b30705ce08e843b8ac869a32ab985886" },
+
+  {"_LINK":"1-Entrega-R1-Produto-mínimo-viável" },
+
+  {"UID":"US-01","_LINK":"US-01" },
+
+  {"UID":"US-02","_LINK":"US-02" },
+
+  {"UID":"US-03","_LINK":"US-03" },
+
+  {"UID":"US-04","_LINK":"US-04" },
+
+  {"UID":"US-05","_LINK":"US-05" },
+
+  {"UID":"US-06","_LINK":"US-06" },
+
+  {"UID":"US-07","_LINK":"US-07" },
+
+  {"_LINK":"2-Entrega-R2-Gestão-e-redução-de-faltas" },
+
+  {"UID":"US-08","_LINK":"US-08" },
+
+  {"UID":"US-09","_LINK":"US-09" },
+
+  {"UID":"US-10","_LINK":"US-10" },
+
+  {"UID":"US-11","_LINK":"US-11" },
+
+  {"UID":"US-12","_LINK":"US-12" }, ],
 };

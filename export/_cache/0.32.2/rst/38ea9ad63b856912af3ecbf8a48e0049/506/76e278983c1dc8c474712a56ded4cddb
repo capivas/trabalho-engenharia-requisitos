@@ -1,0 +1,5 @@
+<div class="document">
+<p>CA-03.1: Dado um profissional autenticado, quando cadastra a grade de segunda-feira das 8h às 12h com atendimentos de 50 minutos, então os horários correspondentes passam a aparecer como disponíveis.</p>
+<p>CA-03.2: Dado um profissional com horários disponíveis, quando bloqueia o período de 10/01 a 20/01, então nenhum horário desse período é exibido para agendamento.</p>
+<p>CA-03.3: Dado um usuário com perfil &quot;atendente&quot;, quando tenta criar um bloqueio na agenda de um profissional, então a ação é negada (RN-04).</p>
+</div>

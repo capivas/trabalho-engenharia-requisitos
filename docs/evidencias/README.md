@@ -4,3 +4,6 @@
 - 04.png - Visão em tabela do documento de necessidades
 - 05.png - Modo de edição da tabela
 - 06.png - Visão de rastrabilidade
+- 07.png - História de usuário com critérios de aceitação e relações com requisitos
+- 08.png - Requisito F-03 com a cadeira NC -> requisito -> história e dependências
+- 09.png - Backog na visão em tabela

@@ -71,3 +71,46 @@ ELEMENTS:
   - TYPE: Parent
     ROLE: Depende
     REVERSE_ROLE: Necessario para
+- TAG: HISTORIA
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: True
+  - TITLE: TITLE
+    HUMAN_TITLE: Titulo
+    TYPE: String
+    REQUIRED: True
+  - TITLE: STATEMENT
+    HUMAN_TITLE: Historia de usuario
+    TYPE: String
+    REQUIRED: True
+  - TITLE: CRITERIOS
+    HUMAN_TITLE: Criterios de aceitacao
+    TYPE: String
+    REQUIRED: True
+  - TITLE: ORDEM
+    HUMAN_TITLE: Ordem no backlog
+    TYPE: String
+    REQUIRED: True
+  - TITLE: PRIORIDADE
+    HUMAN_TITLE: Prioridade (MoSCoW)
+    TYPE: SingleChoice(Must, Should, Could, Wont)
+    REQUIRED: True
+  - TITLE: PONTOS
+    HUMAN_TITLE: Pontos de historia
+    TYPE: String
+    REQUIRED: True
+  - TITLE: ENTREGA
+    HUMAN_TITLE: Entrega
+    TYPE: SingleChoice(R1, R2)
+    REQUIRED: True
+  - TITLE: STATUS
+    HUMAN_TITLE: Status
+    TYPE: SingleChoice(Proposto, Aprovado, Alterado, Removido)
+    REQUIRED: True
+  - TITLE: VERSAO
+    HUMAN_TITLE: Versao
+    TYPE: String
+    REQUIRED: True
+  RELATIONS:
+  - TYPE: Parent

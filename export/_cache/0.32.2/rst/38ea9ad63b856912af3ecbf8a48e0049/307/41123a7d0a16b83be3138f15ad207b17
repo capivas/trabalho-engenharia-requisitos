@@ -1,0 +1,4 @@
+<div class="document">
+<p>CA-08.1: Dado um agendamento confirmado, quando faltarem 24 horas para o atendimento, então o paciente recebe um lembrete pelo canal cadastrado (e-mail ou WhatsApp) com data, horário e profissional.</p>
+<p>CA-08.2: Dado um agendamento cancelado, quando chegar o momento do envio, então nenhum lembrete é enviado.</p>
+</div>

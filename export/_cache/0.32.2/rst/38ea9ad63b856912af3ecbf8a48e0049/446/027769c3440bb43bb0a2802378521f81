@@ -1,0 +1,5 @@
+<div class="document">
+<p>CA-02.1: Dado um visitante na tela de cadastro, quando informa nome, CPF, telefone, e-mail e senha válidos, então a conta é criada e ele é direcionado à área do paciente.</p>
+<p>CA-02.2: Dado um CPF já cadastrado, quando um novo cadastro é tentado com esse CPF, então o sistema recusa e informa que o CPF já está em uso.</p>
+<p>CA-02.3: Dado um paciente cadastrado, quando informa a senha incorreta, então o acesso é negado e é exibida uma mensagem de erro.</p>
+</div>
