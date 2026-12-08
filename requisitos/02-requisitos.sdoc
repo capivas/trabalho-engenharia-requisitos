@@ -1,13 +1,13 @@
 [DOCUMENT]
 TITLE: Especificação de Requisitos
-VERSION: 1.0
+VERSION: 1.1
 
 [GRAMMAR]
 IMPORT_FROM_FILE: gramatica.sgra
 
 [TEXT]
 STATEMENT: >>>
-Linha de base 1.0 dos requisitos (Capítulo 3 do relatório). Relações sem papel apontam para a necessidade de origem (NC); relações com papel "Depende" registram dependências entre requisitos.
+Versão 1.1 dos requisitos, com as correções da revisão (Capítulo 5). Relações sem papel apontam para a necessidade de origem (NC); relações com papel "Depende" registram dependências entre requisitos.
 <<<
 
 [[SECTION]]
@@ -18,11 +18,11 @@ UID: F-01
 TIPO: Funcional
 TITLE: Cadastro e autenticação do paciente
 STATEMENT: >>>
-O sistema deve permitir que o paciente se cadastre (nome, CPF, telefone, e-mail) e se autentique com e-mail e senha.
+O sistema deve permitir que o paciente se cadastre (nome, CPF, telefone, e-mail e canal de preferência para lembretes: e-mail ou WhatsApp) e se autentique com e-mail e senha.
 <<<
 PRIORIDADE: Must
-STATUS: Aprovado
-VERSAO: 1.0
+STATUS: Alterado
+VERSAO: 1.1
 RELATIONS:
 - TYPE: Parent
   VALUE: NC-01
@@ -52,8 +52,8 @@ STATEMENT: >>>
 O sistema deve permitir que o paciente autenticado agende um atendimento em horário disponível.
 <<<
 PRIORIDADE: Must
-STATUS: Aprovado
-VERSAO: 1.0
+STATUS: Alterado
+VERSAO: 1.1
 RELATIONS:
 - TYPE: Parent
   VALUE: NC-01
@@ -67,6 +67,9 @@ RELATIONS:
   ROLE: Depende
 - TYPE: Parent
   VALUE: RN-01
+  ROLE: Depende
+- TYPE: Parent
+  VALUE: RN-03
   ROLE: Depende
 
 [REQUISITO]
@@ -97,13 +100,16 @@ STATEMENT: >>>
 O sistema deve permitir que a atendente agende, remarque e cancele atendimentos em nome de um paciente, inclusive realizando seu cadastro.
 <<<
 PRIORIDADE: Must
-STATUS: Aprovado
-VERSAO: 1.0
+STATUS: Alterado
+VERSAO: 1.1
 RELATIONS:
 - TYPE: Parent
   VALUE: NC-06
 - TYPE: Parent
   VALUE: F-02
+  ROLE: Depende
+- TYPE: Parent
+  VALUE: RN-01
   ROLE: Depende
 - TYPE: Parent
   VALUE: RN-02
@@ -114,11 +120,11 @@ UID: F-06
 TIPO: Funcional
 TITLE: Grade de horários e bloqueios
 STATEMENT: >>>
-O sistema deve permitir cadastrar a grade de horários de trabalho de cada profissional e registrar bloqueios de agenda.
+O sistema deve permitir que o profissional ou o administrador cadastre a grade de horários de trabalho do profissional e registre bloqueios de agenda, conforme a RN-04.
 <<<
 PRIORIDADE: Must
-STATUS: Aprovado
-VERSAO: 1.0
+STATUS: Alterado
+VERSAO: 1.1
 RELATIONS:
 - TYPE: Parent
   VALUE: NC-08
@@ -151,11 +157,11 @@ UID: F-08
 TIPO: Funcional
 TITLE: Lembrete automático
 STATEMENT: >>>
-O sistema deve enviar lembrete automático ao paciente por e-mail e/ou WhatsApp 24 horas antes do atendimento.
+O sistema deve enviar lembrete automático ao paciente, pelo canal de preferência informado em seu cadastro, 24 horas antes do atendimento.
 <<<
 PRIORIDADE: Should
-STATUS: Aprovado
-VERSAO: 1.0
+STATUS: Alterado
+VERSAO: 1.1
 RELATIONS:
 - TYPE: Parent
   VALUE: NC-04
@@ -187,8 +193,8 @@ STATEMENT: >>>
 O sistema deve permitir que a atendente registre o comparecimento ou falta do paciente em cada atendimento.
 <<<
 PRIORIDADE: Should
-STATUS: Aprovado
-VERSAO: 1.0
+STATUS: Alterado
+VERSAO: 1.1
 RELATIONS:
 - TYPE: Parent
   VALUE: NC-09
@@ -200,17 +206,20 @@ RELATIONS:
 - TYPE: Parent
   VALUE: F-05
   ROLE: Depende
+- TYPE: Parent
+  VALUE: RN-03
+  ROLE: Depende
 
 [REQUISITO]
 UID: F-11
 TIPO: Funcional
 TITLE: Relatórios gerenciais
 STATEMENT: >>>
-O sistema deve gerar relatórios de ocupação, falta e cancelamento por profissional e por período.
+O sistema deve gerar relatórios por profissional e por período com: taxa de ocupação (horários agendados ÷ horários disponíveis na grade), taxa de faltas (faltas ÷ atendimentos agendados) e número de cancelamentos.
 <<<
 PRIORIDADE: Could
-STATUS: Aprovado
-VERSAO: 1.0
+STATUS: Alterado
+VERSAO: 1.1
 RELATIONS:
 - TYPE: Parent
   VALUE: NC-10

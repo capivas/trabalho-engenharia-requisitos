@@ -1,5 +1,0 @@
-<div class="document">
-<p>CA-12.1: Dado um profissional com 1 vaga de encaixe configurada no turno da manhã, quando a atendente agenda um paciente nessa vaga, então o encaixe é registrado sem sobrepor nenhum horário da grade regular.</p>
-<p>CA-12.2: Dada a vaga de encaixe do turno já utilizada, quando a atendente tenta realizar um segundo encaixe no mesmo turno, então a ação é recusada (RN-05).</p>
-<p>CA-12.3: Dado um paciente consultando horários pelo sistema, quando visualiza a agenda, então as vagas de encaixe não são exibidas a ele.</p>
-</div>

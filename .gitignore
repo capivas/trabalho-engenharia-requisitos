@@ -2,3 +2,6 @@
 __pycache__/
 Thumbs.db
 Desktop.ini
+output/
+docs/relatorio/*.odt
+export/_cache/

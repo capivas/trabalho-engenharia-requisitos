@@ -1,5 +1,0 @@
-<div class="document">
-<p>CA-06.1: Dado um agendamento que ocorrerá em mais de 24 horas, quando o paciente o cancela, então o agendamento é cancelado e o horário volta a ficar disponível.</p>
-<p>CA-06.2: Dado um agendamento que ocorrerá em menos de 24 horas, quando o paciente tenta cancelá-lo pelo sistema, então a ação é bloqueada e é exibida a orientação para contatar a recepção (RN-02).</p>
-<p>CA-06.3: Dado um agendamento que ocorrerá em mais de 24 horas, quando o paciente escolhe um novo horário disponível, então o agendamento é transferido e o horário anterior é liberado.</p>
-</div>

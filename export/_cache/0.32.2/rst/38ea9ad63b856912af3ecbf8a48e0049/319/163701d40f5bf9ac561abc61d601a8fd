@@ -1,4 +1,0 @@
-<div class="document">
-<p>CA-11.1: Dado um período selecionado, quando o administrador gera o relatório, então são exibidos, por profissional, o total de agendamentos, a taxa de ocupação, a taxa de faltas e o número de cancelamentos.</p>
-<p>CA-11.2: Dado um usuário com perfil &quot;atendente&quot;, quando tenta acessar os relatórios, então o acesso é negado.</p>
-</div>

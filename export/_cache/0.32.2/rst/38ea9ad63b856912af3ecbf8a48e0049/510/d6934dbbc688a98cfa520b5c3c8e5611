@@ -1,5 +1,0 @@
-<div class="document">
-<p>CA-07.1: Dado um paciente sem cadastro que liga para a clínica, quando a atendente o cadastra e agenda um horário disponível, então o agendamento fica registrado em nome desse paciente.</p>
-<p>CA-07.2: Dado um horário já ocupado, quando a atendente tenta agendar outro paciente nele, então o sistema recusa o agendamento (RN-01).</p>
-<p>CA-07.3: Dado um agendamento que ocorrerá em menos de 24 horas, quando a atendente o cancela a pedido do paciente, então o cancelamento é registrado como &quot;cancelamento tardio&quot; (RN-02).</p>
-</div>

@@ -1,4 +1,0 @@
-<div class="document">
-<p>CA-09.1: Dado um atendimento do dia, quando a atendente registra &quot;falta&quot;, então a falta fica registrada no histórico do paciente.</p>
-<p>CA-09.2: Dado um paciente com 2 faltas nos últimos 90 dias, quando a atendente registra a terceira falta, então o agendamento online do paciente fica suspenso por 30 dias (RN-03).</p>
-</div>

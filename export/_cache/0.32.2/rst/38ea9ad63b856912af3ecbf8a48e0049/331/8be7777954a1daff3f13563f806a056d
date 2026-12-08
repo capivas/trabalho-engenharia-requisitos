@@ -1,4 +1,0 @@
-<div class="document">
-<p>CA-10.1: Dada a data de hoje, quando a atendente abre a agenda do dia, então são exibidos, em uma única tela, todos os profissionais com seus horários ocupados, livres e bloqueados.</p>
-<p>CA-10.2: Dada a agenda do dia aberta, quando um paciente agenda um horário pelo sistema, então a agenda exibe o novo agendamento ao ser atualizada.</p>
-</div>

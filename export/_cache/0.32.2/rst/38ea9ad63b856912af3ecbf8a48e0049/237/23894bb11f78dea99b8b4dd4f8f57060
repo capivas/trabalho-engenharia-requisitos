@@ -1,3 +1,0 @@
-<div class="document">
-<p>Senhas devem ser armazenadas com hash (bcrypt), toda comunicação deve usar HTTPS (TLS 1.2 ou superior) e cada perfil deve acessar apenas as funções e dados autorizados; 100% dos acessos a dados de pacientes devem ser registrados em log.</p>
-</div>

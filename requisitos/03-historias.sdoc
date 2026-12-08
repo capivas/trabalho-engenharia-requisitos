@@ -1,6 +1,6 @@
 [DOCUMENT]
 TITLE: Backlog - Histórias de Usuário
-VERSION: 1.0
+VERSION: 1.1
 
 [GRAMMAR]
 IMPORT_FROM_FILE: gramatica.sgra
@@ -14,7 +14,7 @@ Backlog priorizado (Capítulo 4 do relatório). Cada história está ligada, por
 TITLE: Entrega R1 - Produto mínimo viável
 
 [HISTORIA]
-UID: US-01
+UID: HU-01
 TITLE: Gestão de usuários e perfis
 STATEMENT: >>>
 Como administrador, quero cadastrar usuários e atribuir perfis de acesso, para que cada pessoa acesse apenas as funções do seu papel.
@@ -39,13 +39,13 @@ RELATIONS:
   VALUE: NF-04
 
 [HISTORIA]
-UID: US-02
+UID: HU-02
 TITLE: Cadastro e autenticação do paciente
 STATEMENT: >>>
 Como paciente, quero me cadastrar e entrar no sistema com e-mail e senha, para agendar sem depender da recepção.
 <<<
 CRITERIOS: >>>
-CA-02.1: Dado um visitante na tela de cadastro, quando informa nome, CPF, telefone, e-mail e senha válidos, então a conta é criada e ele é direcionado à área do paciente.
+CA-02.1: Dado um visitante na tela de cadastro, quando informa nome, CPF, telefone, e-mail, canal de preferência para lembretes e senha válidos, então a conta é criada e ele é direcionado à área do paciente.
 
 CA-02.2: Dado um CPF já cadastrado, quando um novo cadastro é tentado com esse CPF, então o sistema recusa e informa que o CPF já está em uso.
 
@@ -55,8 +55,8 @@ ORDEM: 2
 PRIORIDADE: Must
 PONTOS: 3
 ENTREGA: R1
-STATUS: Aprovado
-VERSAO: 1.0
+STATUS: Alterado
+VERSAO: 1.1
 RELATIONS:
 - TYPE: Parent
   VALUE: F-01
@@ -64,7 +64,7 @@ RELATIONS:
   VALUE: NF-04
 
 [HISTORIA]
-UID: US-03
+UID: HU-03
 TITLE: Grade de horários e bloqueios
 STATEMENT: >>>
 Como profissional de saúde, quero cadastrar minha grade de horários e bloquear períodos, para que só sejam oferecidos horários em que posso atender.
@@ -89,7 +89,7 @@ RELATIONS:
   VALUE: RN-04
 
 [HISTORIA]
-UID: US-04
+UID: HU-04
 TITLE: Consulta de horários disponíveis
 STATEMENT: >>>
 Como paciente, quero ver os horários disponíveis por especialidade, profissional e data, para escolher o que melhor me atende.
@@ -114,7 +114,7 @@ RELATIONS:
   VALUE: NF-01
 
 [HISTORIA]
-UID: US-05
+UID: HU-05
 TITLE: Agendamento pelo paciente
 STATEMENT: >>>
 Como paciente, quero agendar um atendimento em um horário disponível, para garantir minha consulta a qualquer hora do dia.
@@ -145,7 +145,7 @@ RELATIONS:
   VALUE: NF-02
 
 [HISTORIA]
-UID: US-06
+UID: HU-06
 TITLE: Cancelamento e remarcação pelo paciente
 STATEMENT: >>>
 Como paciente, quero cancelar ou remarcar meu agendamento pelo sistema, para não precisar ligar para a clínica.
@@ -170,7 +170,7 @@ RELATIONS:
   VALUE: RN-02
 
 [HISTORIA]
-UID: US-07
+UID: HU-07
 TITLE: Agendamento pela atendente
 STATEMENT: >>>
 Como atendente, quero agendar, remarcar e cancelar atendimentos em nome do paciente, para atender quem liga ou vai à recepção.
@@ -202,7 +202,7 @@ RELATIONS:
 TITLE: Entrega R2 - Gestão e redução de faltas
 
 [HISTORIA]
-UID: US-08
+UID: HU-08
 TITLE: Lembrete automático
 STATEMENT: >>>
 Como paciente, quero receber um lembrete antes do atendimento, para não esquecer a consulta.
@@ -223,7 +223,7 @@ RELATIONS:
   VALUE: F-08
 
 [HISTORIA]
-UID: US-09
+UID: HU-09
 TITLE: Registro de comparecimento e falta
 STATEMENT: >>>
 Como atendente, quero registrar o comparecimento ou a falta do paciente, para manter o histórico de presença.
@@ -246,7 +246,7 @@ RELATIONS:
   VALUE: RN-03
 
 [HISTORIA]
-UID: US-10
+UID: HU-10
 TITLE: Agenda diária consolidada
 STATEMENT: >>>
 Como atendente, quero ver a agenda do dia de todos os profissionais em uma única tela, para organizar o atendimento da recepção.
@@ -267,7 +267,7 @@ RELATIONS:
   VALUE: F-07
 
 [HISTORIA]
-UID: US-11
+UID: HU-11
 TITLE: Relatórios gerenciais
 STATEMENT: >>>
 Como administrador, quero gerar relatórios de ocupação, faltas e cancelamentos, para tomar decisões com base em dados.
@@ -288,7 +288,7 @@ RELATIONS:
   VALUE: F-11
 
 [HISTORIA]
-UID: US-12
+UID: HU-12
 TITLE: Vagas de encaixe
 STATEMENT: >>>
 Como atendente, quero usar vagas de encaixe definidas pelo administrador, para atender casos urgentes sem sobrepor horários.
