@@ -1,13 +1,13 @@
 [DOCUMENT]
 TITLE: Especificação de Requisitos
-VERSION: 1.1
+VERSION: 2.0
 
 [GRAMMAR]
 IMPORT_FROM_FILE: gramatica.sgra
 
 [TEXT]
 STATEMENT: >>>
-Versão 1.1 dos requisitos, com as correções da revisão (Capítulo 5). Relações sem papel apontam para a necessidade de origem (NC); relações com papel "Depende" registram dependências entre requisitos.
+Versão 2.0 dos requisitos, com as correções da revisão (Capítulo 5) e a mudança SM-01 (Capítulo 6). Relações sem papel apontam para a necessidade de origem (NC); relações com papel "Depende" registram dependências entre requisitos.
 <<<
 
 [[SECTION]]
@@ -249,6 +249,52 @@ RELATIONS:
   VALUE: RN-05
   ROLE: Depende
 
+[REQUISITO]
+UID: F-13
+TIPO: Funcional
+TITLE: Inscrição na lista de espera
+STATEMENT: >>>
+O sistema deve permitir que o paciente se inscreva e cancele sua inscrição na lista de espera de um profissional, quando não houver horário disponível que lhe atenda.
+<<<
+PRIORIDADE: Should
+STATUS: Aprovado
+VERSAO: 2.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-13
+- TYPE: Parent
+  VALUE: F-01
+  ROLE: Depende
+- TYPE: Parent
+  VALUE: RN-06
+  ROLE: Depende
+
+[REQUISITO]
+UID: F-14
+TIPO: Funcional
+TITLE: Aviso de horário liberado
+STATEMENT: >>>
+Quando um horário for liberado por cancelamento ou remarcação, o sistema deve avisar os pacientes da lista de espera daquele profissional, pelo canal de preferência de cada um, com um link para agendar o horário.
+<<<
+PRIORIDADE: Should
+STATUS: Aprovado
+VERSAO: 2.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-13
+- TYPE: Parent
+  VALUE: F-13
+  ROLE: Depende
+- TYPE: Parent
+  VALUE: F-04
+  ROLE: Depende
+- TYPE: Parent
+  VALUE: F-05
+  ROLE: Depende
+- TYPE: Parent
+  VALUE: RN-06
+  ROLE: Depende
+
 [[/SECTION]]
 
 [[SECTION]]
@@ -437,5 +483,20 @@ RELATIONS:
   VALUE: NC-05
 - TYPE: Parent
   VALUE: NC-06
+
+[REQUISITO]
+UID: RN-06
+TIPO: Regra de negocio
+TITLE: Regras da lista de espera
+STATEMENT: >>>
+O aviso de horário liberado é enviado ao mesmo tempo a todos os inscritos na lista de espera do profissional, e o horário fica com o primeiro que confirmar o agendamento. Cada paciente pode estar inscrito em, no máximo, 3 listas de espera; a inscrição expira após 30 dias; pacientes com agendamento online suspenso (RN-03) não podem se inscrever.
+<<<
+FONTE: CV-07, SM-01
+PRIORIDADE: Should
+STATUS: Aprovado
+VERSAO: 2.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: NC-13
 
 [[/SECTION]]

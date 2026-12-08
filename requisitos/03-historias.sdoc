@@ -1,6 +1,6 @@
 [DOCUMENT]
 TITLE: Backlog - Histórias de Usuário
-VERSION: 1.1
+VERSION: 2.0
 
 [GRAMMAR]
 IMPORT_FROM_FILE: gramatica.sgra
@@ -151,7 +151,7 @@ STATEMENT: >>>
 Como paciente, quero cancelar ou remarcar meu agendamento pelo sistema, para não precisar ligar para a clínica.
 <<<
 CRITERIOS: >>>
-CA-06.1: Dado um agendamento que ocorrerá em mais de 24 horas, quando o paciente o cancela, então o agendamento é cancelado e o horário volta a ficar disponível.
+CA-06.1: Dado um agendamento que ocorrerá em mais de 24 horas, quando o paciente o cancela, então o agendamento é cancelado, o horário volta a ficar disponível e os pacientes da lista de espera do profissional são avisados (F-14).
 
 CA-06.2: Dado um agendamento que ocorrerá em menos de 24 horas, quando o paciente tenta cancelá-lo pelo sistema, então a ação é bloqueada e é exibida a orientação para contatar a recepção (RN-02).
 
@@ -161,13 +161,15 @@ ORDEM: 6
 PRIORIDADE: Must
 PONTOS: 3
 ENTREGA: R1
-STATUS: Aprovado
-VERSAO: 1.0
+STATUS: Alterado
+VERSAO: 2.0
 RELATIONS:
 - TYPE: Parent
   VALUE: F-04
 - TYPE: Parent
   VALUE: RN-02
+- TYPE: Parent
+  VALUE: F-14
 
 [HISTORIA]
 UID: HU-07
@@ -223,6 +225,35 @@ RELATIONS:
   VALUE: F-08
 
 [HISTORIA]
+UID: HU-13
+TITLE: Lista de espera
+STATEMENT: >>>
+Como paciente, quero entrar na lista de espera de um profissional, para ser avisado quando um horário for liberado.
+<<<
+CRITERIOS: >>>
+CA-13.1: Dado um paciente autenticado e sem horário disponível que lhe atenda, quando se inscreve na lista de espera de um profissional, então a inscrição é registrada com validade de 30 dias.
+
+CA-13.2: Dado um paciente inscrito na lista de espera, quando outro paciente cancela um horário daquele profissional, então o paciente inscrito recebe o aviso pelo seu canal de preferência, com link para agendar.
+
+CA-13.3: Dados dois pacientes avisados do mesmo horário, quando ambos tentam confirmar, então apenas o primeiro consegue agendar e o segundo recebe a mensagem de horário indisponível (RN-01, RN-06).
+
+CA-13.4: Dado um paciente já inscrito em 3 listas de espera ou com agendamento online suspenso, quando tenta se inscrever em outra lista, então a inscrição é recusada com a explicação do motivo (RN-06).
+<<<
+ORDEM: 9
+PRIORIDADE: Should
+PONTOS: 5
+ENTREGA: R2
+STATUS: Aprovado
+VERSAO: 2.0
+RELATIONS:
+- TYPE: Parent
+  VALUE: F-13
+- TYPE: Parent
+  VALUE: F-14
+- TYPE: Parent
+  VALUE: RN-06
+
+[HISTORIA]
 UID: HU-09
 TITLE: Registro de comparecimento e falta
 STATEMENT: >>>
@@ -233,7 +264,7 @@ CA-09.1: Dado um atendimento do dia, quando a atendente registra "falta", então
 
 CA-09.2: Dado um paciente com 2 faltas nos últimos 90 dias, quando a atendente registra a terceira falta, então o agendamento online do paciente fica suspenso por 30 dias (RN-03).
 <<<
-ORDEM: 9
+ORDEM: 10
 PRIORIDADE: Should
 PONTOS: 2
 ENTREGA: R2
@@ -256,7 +287,7 @@ CA-10.1: Dada a data de hoje, quando a atendente abre a agenda do dia, então s�
 
 CA-10.2: Dada a agenda do dia aberta, quando um paciente agenda um horário pelo sistema, então a agenda exibe o novo agendamento ao ser atualizada.
 <<<
-ORDEM: 10
+ORDEM: 11
 PRIORIDADE: Should
 PONTOS: 3
 ENTREGA: R2
@@ -277,7 +308,7 @@ CA-11.1: Dado um período selecionado, quando o administrador gera o relatório,
 
 CA-11.2: Dado um usuário com perfil "atendente", quando tenta acessar os relatórios, então o acesso é negado.
 <<<
-ORDEM: 11
+ORDEM: 12
 PRIORIDADE: Could
 PONTOS: 5
 ENTREGA: R2
@@ -300,7 +331,7 @@ CA-12.2: Dada a vaga de encaixe do turno já utilizada, quando a atendente tenta
 
 CA-12.3: Dado um paciente consultando horários pelo sistema, quando visualiza a agenda, então as vagas de encaixe não são exibidas a ele.
 <<<
-ORDEM: 12
+ORDEM: 13
 PRIORIDADE: Could
 PONTOS: 3
 ENTREGA: R2

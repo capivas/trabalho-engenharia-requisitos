@@ -1,6 +1,6 @@
 [DOCUMENT]
 TITLE: Necessidades dos Stakeholders
-VERSION: 1.1
+VERSION: 2.0
 
 [GRAMMAR]
 IMPORT_FROM_FILE: gramatica.sgra
@@ -82,3 +82,9 @@ UID: NC-12
 TITLE: Contar com um sistema disponível e rápido durante o funcionamento
 STAKEHOLDER: SH-01, SH-02, SH-05 (indireto)
 ORIGEM: E-01/F1, E-02/F1, E-03/D4
+
+[NECESSIDADE]
+UID: NC-13
+TITLE: Aproveitar horários liberados por cancelamento
+STAKEHOLDER: SH-03
+ORIGEM: CV-07 (validação), SM-01

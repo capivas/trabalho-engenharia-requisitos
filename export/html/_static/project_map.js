@@ -7,7 +7,7 @@ window.StrictDoc.project.map = {
 
   {"_LINK":"None-Necessidades-dos-Stakeholders" },
 
-  {"_LINK":"2842f257d6c54a82a5812f1d9e75a924" },
+  {"_LINK":"ee2c279c0d9d462aa550e237a375a7b0" },
 
   {"UID":"NC-01","_LINK":"NC-01" },
 
@@ -31,13 +31,15 @@ window.StrictDoc.project.map = {
 
   {"UID":"NC-11","_LINK":"NC-11" },
 
-  {"UID":"NC-12","_LINK":"NC-12" }, ],
+  {"UID":"NC-12","_LINK":"NC-12" },
+
+  {"UID":"NC-13","_LINK":"NC-13" }, ],
  "Trabalho de Complementação de Engenharia de Requisitos/requisitos/02-requisitos.sdoc.html": [
 
 
   {"_LINK":"None-Especificação-de-Requisitos" },
 
-  {"_LINK":"4b7c5596f0074f319dcc1c6134278039" },
+  {"_LINK":"1a8521d10aba4f839a587f6263cf9de7" },
 
   {"_LINK":"1-Requisitos-funcionais" },
 
@@ -65,6 +67,10 @@ window.StrictDoc.project.map = {
 
   {"UID":"F-12","_LINK":"F-12" },
 
+  {"UID":"F-13","_LINK":"F-13" },
+
+  {"UID":"F-14","_LINK":"F-14" },
+
   {"_LINK":"2-Requisitos-não-funcionais" },
 
   {"UID":"NF-01","_LINK":"NF-01" },
@@ -89,13 +95,15 @@ window.StrictDoc.project.map = {
 
   {"UID":"RN-04","_LINK":"RN-04" },
 
-  {"UID":"RN-05","_LINK":"RN-05" }, ],
+  {"UID":"RN-05","_LINK":"RN-05" },
+
+  {"UID":"RN-06","_LINK":"RN-06" }, ],
  "Trabalho de Complementação de Engenharia de Requisitos/requisitos/03-historias.sdoc.html": [
 
 
   {"_LINK":"None-Backlog-Histórias-de-Usuário" },
 
-  {"_LINK":"52a76531a4ad47b4a902c515786fe2b2" },
+  {"_LINK":"764d73ba072b4f38afa78ae9674c1271" },
 
   {"_LINK":"1-Entrega-R1-Produto-mínimo-viável" },
 
@@ -116,6 +124,8 @@ window.StrictDoc.project.map = {
   {"_LINK":"2-Entrega-R2-Gestão-e-redução-de-faltas" },
 
   {"UID":"HU-08","_LINK":"HU-08" },
+
+  {"UID":"HU-13","_LINK":"HU-13" },
 
   {"UID":"HU-09","_LINK":"HU-09" },
 
