@@ -9,3 +9,5 @@
 - 09.png - Backog na visão em tabela
 - 10.png - Comparação v1.0 x v1.1  no StrictDoc (requisitos alterados na revisão)
 - 11.png - Changelog v1.0 -> v1.1 no StrictDoc
+- 12.png - Comparação v1.1 x v2.0 no StrictDoc (HU-13 incluída pela SM-01)
+- 13.png - Changelog v1.1 -> v2.0 no StrictDoc (itens incluídos e alterados pela SM-01)
