@@ -7,3 +7,5 @@
 - 07.png - História de usuário com critérios de aceitação e relações com requisitos
 - 08.png - Requisito F-03 com a cadeira NC -> requisito -> história e dependências
 - 09.png - Backog na visão em tabela
+- 10.png - Comparação v1.0 x v1.1  no StrictDoc (requisitos alterados na revisão)
+- 11.png - Changelog v1.0 -> v1.1 no StrictDoc
